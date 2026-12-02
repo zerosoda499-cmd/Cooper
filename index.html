@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>COOPER PRO | 실시간 워치 GPS 거리 · 심박 관제 플랫폼</title>
+    <title>COOPER PRO | 실시간 휴대폰 GPS 거리 · 워치 심박 관제 플랫폼</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js -->
@@ -62,7 +62,7 @@
                     </svg>
                 </div>
                 <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">COOPER <span class="text-blue-600">PRO</span></h1>
-                <p class="text-xs text-slate-500 mt-1">실시간 GPS 거리 · 심박수 관제 & 멀티 팀 플랫폼</p>
+                <p class="text-xs text-slate-500 mt-1">휴대폰 GPS 거리 · 워치 HypeRate 실시간 심박 관제</p>
                 <button type="button" id="auth-cloud-badge" onclick="openCloudConfigModal()" class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
                     <span id="auth-cloud-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                     <span id="auth-cloud-text">☁️ Firebase 클라우드 연결 확인 중...</span>
@@ -70,7 +70,7 @@
             </div>
 
             <div class="p-6 space-y-4">
-                <!-- 4개 카테고리 탭 (초기 활성화 스타일 포함) -->
+                <!-- 4개 카테고리 탭 -->
                 <div class="grid grid-cols-4 p-1 rounded-xl bg-slate-100 border border-slate-200/80 gap-1">
                     <button type="button" id="auth-tab-player" onclick="switchAuthTab('player')" class="py-2.5 px-1 rounded-lg text-xs font-extrabold transition bg-white text-blue-700 shadow-sm">선수 로그인</button>
                     <button type="button" id="auth-tab-manager" onclick="switchAuthTab('manager')" class="py-2.5 px-1 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900">팀 관리자</button>
@@ -113,7 +113,7 @@
                 <!-- 탭 2: 팀 관리자 로그인 -->
                 <form id="form-login-manager" onsubmit="handleManagerLogin(event)" class="hidden space-y-3.5">
                     <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
-                        <strong>관리자 관제 모드:</strong> 테스트에 참가한 모든 선수의 <strong>실시간 GPS 거리(m)와 실시간 심박수(bpm)</strong>를 한 화면에서 모니터링합니다.
+                        <strong>관리자 관제 모드:</strong> 테스트에 참가한 모든 선수의 <strong>휴대폰 실시간 GPS 거리(m)와 워치 HypeRate 심박수</strong>를 한 화면에서 동시에 모니터링합니다.
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">팀 관리자 비밀번호</label>
@@ -124,7 +124,7 @@
                     </button>
                 </form>
 
-                <!-- 탭 3: 신규 선수 회원가입 -->
+                <!-- 탭 3: 신규 선수 회원가입 (HypeRate 코드 입력 포함) -->
                 <form id="form-signup-player" onsubmit="handlePlayerSignup(event)" class="hidden space-y-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">선수 이름 *</label>
@@ -145,6 +145,14 @@
                             <input type="number" id="signup-age" required min="10" max="70" value="22" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200">
                         </div>
                     </div>
+                    <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200/80 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <label for="signup-hyperate-id" class="block text-xs font-extrabold text-rose-900">⌚ 워치 HypeRate 코드 (선택)</label>
+                            <span class="text-[10px] font-bold text-rose-600">Apple / Galaxy 워치 공용</span>
+                        </div>
+                        <input type="text" id="signup-hyperate-id" placeholder="예: a1b2 (워치 HypeRate 앱 화면 코드)" class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-rose-200 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500/30">
+                        <p class="text-[10px] text-slate-500">워치에 무료 <strong>HypeRate</strong> 앱을 켜면 나오는 4~5자리 코드를 입력하세요. (가입 후에도 등록·수정 가능)</p>
+                    </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">개인 비밀번호 (PIN 4자리) *</label>
                         <input type="password" id="signup-pin" inputmode="numeric" maxlength="6" required placeholder="숫자 4자리 입력" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200">
@@ -157,7 +165,7 @@
                 <!-- 탭 4: 신규 팀 생성 -->
                 <form id="form-create-team" onsubmit="handleCreateTeam(event)" class="hidden space-y-3.5">
                     <div class="p-3 rounded-xl bg-indigo-50/80 border border-indigo-200 text-xs text-indigo-900 leading-relaxed">
-                        <strong>새 팀 만들기:</strong> 고유 팀 코드를 발급받아 우리 팀 전용 실시간 GPS·심박 관제실과 누적 기록 공간을 개설합니다.
+                        <strong>새 팀 만들기:</strong> 고유 팀 코드를 발급받아 우리 팀 전용 실시간 휴대폰 GPS · 워치 심박 관제실을 개설합니다.
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">팀 이름 *</label>
@@ -214,7 +222,7 @@
                         <!-- 모바일용 액션 버튼 -->
                         <div class="flex sm:hidden items-center gap-1.5">
                             <button type="button" onclick="openWatchSetupModal()" class="p-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold" title="연동법">⌚</button>
-                            <button type="button" onclick="openRecordModal()" class="px-2.5 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold shadow-sm">+ 기록</button>
+                            <button type="button" onclick="openRecordModal()" class="px-2.5 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold shadow-sm">+ 선수/기록</button>
                             <button type="button" onclick="handleLogout()" class="px-2 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">나가기</button>
                         </div>
                     </div>
@@ -231,7 +239,7 @@
                         </div>
 
                         <button type="button" onclick="openWatchSetupModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 text-xs font-bold hover:bg-amber-100 transition">
-                            ⌚ GPS · 심박 연동법
+                            ⌚ 휴대폰 GPS · HypeRate 연동법
                         </button>
 
                         <button type="button" onclick="openRecordModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-semibold shadow-sm hover:bg-blue-700 transition">
@@ -277,7 +285,7 @@
                     </div>
                 </div>
 
-                <!-- 1-A. 📡 실시간 전 선수 GPS 거리 · 심박 관제판 -->
+                <!-- 1-A. 📡 실시간 전 선수 휴대폰 GPS 거리 · 워치 HypeRate 심박 관제판 -->
                 <div id="panel-manager-live" class="space-y-5 fade-in">
                     <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 rounded-3xl p-5 sm:p-6 text-white shadow-lg border border-slate-800">
                         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
@@ -285,12 +293,12 @@
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold">
                                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                                        LIVE GPS DISTANCE · REAL-TIME HEART RATE (2초 자동 갱신)
+                                        PHONE GPS DISTANCE · WATCH HYPERATE HEART RATE
                                     </span>
                                 </div>
-                                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">전 선수 실시간 GPS 거리 · 심박 관제실</h2>
+                                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">전 선수 실시간 GPS 거리 · 심박 통합 관제실</h2>
                                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                    테스트에 참가한 모든 선수의 <strong>GPS 실시간 이동 거리(m)</strong>, <strong>현재 페이스(/km)</strong>, <strong>실시간 심박수(bpm · %HRmax)</strong>가 2초마다 자동 수신되어 한 화면에 표시됩니다.
+                                    테스트에 참가한 모든 선수의 <strong>휴대폰 실시간 GPS 거리(m · 페이스)</strong>와 <strong>워치 HypeRate 실시간 심박수</strong>를 한 화면에서 동시에 확인합니다.
                                 </p>
                             </div>
 
@@ -312,7 +320,7 @@
                         </div>
                     </div>
 
-                    <!-- 팀 실시간 GPS 거리 · 심박 요약 KPI 4종 -->
+                    <!-- 팀 실시간 요약 KPI 4종 -->
                     <div id="live-team-summary-bar" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
 
                     <!-- 전 선수 실시간 GPS 거리 · 심박 관제 카드 그리드 -->
@@ -324,7 +332,7 @@
                         <div>
                             <h3 class="text-base sm:text-lg font-extrabold text-slate-800">아직 참가한 선수가 없습니다</h3>
                             <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mt-1 leading-relaxed">
-                                <strong>초대 링크</strong>를 공유해 선수들이 가입하고 GPS 측정을 시작하면, 모든 선수의 <strong>실시간 GPS 거리와 심박수</strong>가 이 화면에 자동으로 나타납니다.
+                                <strong>초대 링크</strong>를 공유해 선수들이 가입(워치 HypeRate 코드 입력)하고 휴대폰 GPS 측정을 시작하면, 모든 선수의 <strong>실시간 거리와 심박</strong>이 이 화면에 동시에 나타납니다.
                             </p>
                         </div>
                         <div class="flex flex-wrap justify-center gap-2">
@@ -450,31 +458,46 @@
                             <select id="player-selector" onchange="renderPlayerView()" class="hidden text-base font-bold text-slate-900 bg-transparent focus:outline-none pr-2"></select>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2 text-xs text-slate-500 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+                    <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
                         <span id="player-record-count-badge" class="font-bold text-blue-600">누적 0회</span>
                         <span>·</span>
                         <span>최근 측정: <strong id="player-test-date" class="text-slate-700">-</strong></span>
                     </div>
                 </div>
 
-                <!-- 선수 실시간 GPS 거리 · 심박 자동 측정기 카드 -->
+                <!-- 워치 HypeRate 코드 설정 카드 -->
+                <div class="bg-white rounded-2xl border border-rose-200/80 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-lg shrink-0">⌚</div>
+                        <div>
+                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">워치 실시간 심박 연동 (HypeRate 코드)</div>
+                            <p class="text-[11px] text-slate-500 mt-0.5">애플워치·갤럭시워치의 <strong>HypeRate</strong> 앱 코드를 등록하면 감독님 관제판에 내 심박이 실시간 표시됩니다.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <input type="text" id="player-hyperate-input" placeholder="예: a1b2" class="w-28 px-3 py-2 text-xs sm:text-sm font-extrabold rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/30">
+                        <button type="button" onclick="savePlayerHypeRateId()" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 transition">코드 저장</button>
+                    </div>
+                </div>
+
+                <!-- 선수 휴대폰 GPS 실시간 거리 측정기 카드 -->
                 <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 rounded-3xl border border-slate-800 p-5 sm:p-6 text-white shadow-xl space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
                             <span id="player-live-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-slate-200 text-[11px] font-bold">
                                 <span id="player-live-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-                                <span id="player-live-status-text">GPS 측정 대기 중</span>
+                                <span id="player-live-status-text">휴대폰 GPS 측정 대기 중</span>
                             </span>
                             <span id="player-gps-accuracy-badge" class="px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-200 text-[11px] font-bold">
-                                🛰️ GPS 대기
+                                📱 휴대폰 GPS 대기
                             </span>
                         </div>
                         <button type="button" id="btn-player-ble" onclick="connectPlayerBleHR()" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs font-extrabold transition">
-                            ❤️ 워치/밴드 심박 연결 (BLE)
+                            ❤️ BLE 심박 센서 보조 연결
                         </button>
                     </div>
 
-                    <!-- 실시간 3단 계기판: 남은 시간 / GPS 거리 / 실시간 심박 -->
+                    <!-- 실시간 3단 계기판: 남은 시간 / 휴대폰 GPS 거리 / 워치 심박 상태 -->
                     <div class="grid grid-cols-3 gap-2.5 sm:gap-4 bg-slate-950/70 border border-slate-800 rounded-2xl p-4 text-center">
                         <div>
                             <p class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase">남은 시간</p>
@@ -482,27 +505,27 @@
                             <p id="player-live-pace" class="text-[11px] text-slate-400 mt-1">페이스 - /km</p>
                         </div>
                         <div class="border-x border-slate-800 px-2">
-                            <p class="text-[10px] sm:text-xs font-bold text-sky-300 uppercase">GPS 실시간 거리</p>
+                            <p class="text-[10px] sm:text-xs font-bold text-sky-300 uppercase">휴대폰 GPS 거리</p>
                             <div class="flex items-baseline justify-center gap-1 mt-1">
                                 <span id="player-live-distance" class="text-2xl sm:text-4xl font-black text-sky-400 tabular-nums">0</span>
                                 <span class="text-xs sm:text-sm font-bold text-sky-200">m</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">위성 좌표 자동 누적</p>
+                            <p class="text-[11px] text-slate-400 mt-1">스마트폰 GPS 자동 누적</p>
                         </div>
                         <div>
-                            <p class="text-[10px] sm:text-xs font-bold text-rose-300 uppercase">실시간 심박</p>
+                            <p class="text-[10px] sm:text-xs font-bold text-rose-300 uppercase">워치 심박 연동</p>
                             <div class="flex items-baseline justify-center gap-1 mt-1">
-                                <span id="player-live-hr" class="text-2xl sm:text-4xl font-black text-rose-400 tabular-nums">--</span>
-                                <span class="text-xs sm:text-sm font-bold text-rose-200">bpm</span>
+                                <span id="player-live-hr" class="text-xl sm:text-3xl font-black text-rose-400 tabular-nums">--</span>
+                                <span id="player-live-hr-unit" class="text-xs font-bold text-rose-200">bpm</span>
                             </div>
-                            <p id="player-live-hrpct" class="text-[11px] text-slate-400 mt-1">--% HRmax</p>
+                            <p id="player-live-hrpct" class="text-[11px] text-slate-400 mt-1">HypeRate 송출 대기</p>
                         </div>
                     </div>
 
                     <!-- 시작 / 종료 저장 버튼 -->
                     <div id="player-live-controls-idle" class="grid grid-cols-1 gap-2.5">
                         <button type="button" onclick="startPlayerLiveRun()" class="py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-black shadow-md transition">
-                            ▶ GPS 거리 · 심박 실시간 측정 시작
+                            ▶ 휴대폰 GPS 거리 측정 시작 (12분)
                         </button>
                     </div>
                     <div id="player-live-controls-running" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -574,7 +597,7 @@
                     <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
                         <p class="text-xs font-semibold text-slate-500">최근 1km 페이스</p>
                         <div class="flex items-baseline gap-1 mt-1"><span class="text-xl sm:text-2xl font-extrabold text-emerald-600" id="player-pace">-</span><span class="text-xs text-slate-500">/km</span></div>
-                        <p class="text-[11px] text-slate-400 mt-1" id="player-last-device">GPS 기록</p>
+                        <p class="text-[11px] text-slate-400 mt-1" id="player-last-device">휴대폰 GPS 기록</p>
                     </div>
                 </div>
 
@@ -608,34 +631,31 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- 모달 1: 실시간 GPS 거리 + 심박 연동 가이드 모달 -->
+    <!-- 모달 1: 휴대폰 GPS 거리 + 워치 HypeRate 심박 연동 가이드 모달 -->
     <!-- ========================================================= -->
     <div id="watch-setup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 fade-in">
             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
                 <div>
-                    <h3 class="text-lg font-extrabold text-slate-900">🛰️ 실시간 GPS 거리 · 심박 자동 연동법</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">전 선수 GPS 거리(m)와 심박수가 관리자 화면에 실시간 송출됩니다</p>
+                    <h3 class="text-lg font-extrabold text-slate-900">📱 휴대폰 GPS · ⌚ 워치 HypeRate 연동법</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">전 선수 GPS 거리와 워치 심박수가 감독님 화면에 동시 표시됩니다</p>
                 </div>
                 <button type="button" onclick="closeWatchSetupModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
             <div class="p-6 space-y-4 text-xs text-slate-700 leading-relaxed">
-                <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-sky-950">
-                    <strong>🛰️ 1. 실시간 GPS 거리 자동 측정 (m)</strong><br>
-                    선수가 <strong>[▶ GPS 거리 · 심박 실시간 측정 시작]</strong>을 누르면 위성 GPS 좌표를 1초마다 추적해 이동 거리(m)와 페이스를 자동 계산합니다. (실외 운동장에서 가장 정확합니다.)
-                </div>
-
                 <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-950 space-y-1">
-                    <p class="font-extrabold">❤️ 2. 워치 · 심박 밴드 자동 연결 (BLE)</p>
-                    <p>• <strong>갤럭시 워치:</strong> 워치에 무료 <code>Heart for Bluetooth</code> 앱 실행 → 폰 Chrome에서 <code>[❤️ 워치/밴드 심박 연결]</code> 터치</p>
-                    <p>• <strong>애플워치:</strong> 워치에 <code>HeartCast</code> 실행 → <code>Bluefy</code> 브라우저(또는 외부 BLE 심박 밴드)에서 연결</p>
+                    <p class="font-extrabold">⌚ 1. 워치 실시간 심박 연동 (애플워치 · 갤럭시 워치 공용)</p>
+                    <p>1) 워치에 무료 <strong>HypeRate</strong> 앱을 설치하고 실행합니다.</p>
+                    <p>2) 워치 화면에 뜨는 <strong>4~5자리 고유 코드</strong>를 <strong>[선수 가입]</strong> 또는 선수 화면 상단 입력칸에 입력합니다.</p>
+                    <p>3) 감독님 관제실 카드에 해당 선수의 <strong>실시간 워치 심박 위젯</strong>이 즉시 뜹니다.</p>
                 </div>
 
-                <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950">
-                    <strong>📡 3. 관리자 화면 전 선수 동시 관제</strong><br>
-                    측정이 시작되면 2초마다 클라우드로 전송되어, 감독님 <strong>[📡 실시간 GPS 거리 · 심박 관제]</strong> 화면에서 <strong>참가한 모든 선수의 GPS 거리와 심박수</strong>를 한눈에 볼 수 있습니다.
+                <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-sky-950 space-y-1">
+                    <p class="font-extrabold">📱 2. 휴대폰 GPS 실시간 거리 측정 (m)</p>
+                    <p>1) 선수가 스마트폰을 휴대하고 로그인 후 <strong>[▶ 휴대폰 GPS 거리 측정 시작]</strong>을 누릅니다.</p>
+                    <p>2) 스마트폰 위성 GPS 좌표로 이동 거리(m)와 페이스(/km)가 실시간 누적되며 2초마다 감독님 화면으로 전송됩니다.</p>
                 </div>
 
                 <div class="flex justify-end">
@@ -804,9 +824,15 @@
                             <input type="number" id="input-age" min="10" max="70" value="23" oninput="updateMaxHrPreview(); renderSplitInputs();" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200">
                         </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">선수 로그인 PIN (4자리)</label>
-                        <input type="text" id="input-pin" inputmode="numeric" maxlength="6" value="1234" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">워치 HypeRate 코드 (선택)</label>
+                            <input type="text" id="input-hyperate-id" placeholder="예: a1b2" class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-200">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">선수 로그인 PIN (4자리)</label>
+                            <input type="text" id="input-pin" inputmode="numeric" maxlength="6" value="1234" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200">
+                        </div>
                     </div>
                     <label class="flex items-center gap-2 text-xs font-semibold text-slate-600 pt-1">
                         <input type="checkbox" id="input-skip-initial-record" checked onchange="toggleInitialRecordFields()" class="rounded border-slate-300 text-blue-600">
@@ -824,7 +850,7 @@
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">측정 기기</label>
                             <select id="input-device" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white">
-                                <option value="실시간 GPS + 심박">실시간 GPS + 심박</option>
+                                <option value="휴대폰 GPS + 워치 심박">휴대폰 GPS + 워치 심박</option>
                                 <option value="Apple Watch (GPX)">Apple Watch (GPX)</option>
                                 <option value="Galaxy Watch (GPX)">Galaxy Watch (GPX)</option>
                             </select>
@@ -864,6 +890,32 @@
         </div>
     </div>
 
+    <!-- ========================================================= -->
+    <!-- 모달 5: 관리자용 선수 HypeRate 코드 빠른 설정 모달 -->
+    <!-- ========================================================= -->
+    <div id="hyperate-edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl border border-slate-200 fade-in overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-slate-900" id="hyperate-modal-title">⌚ 워치 HypeRate 코드 설정</h3>
+                <button type="button" onclick="closeHypeRateEditModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700">✕</button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    선수의 애플워치 또는 갤럭시 워치에서 <strong>HypeRate</strong> 앱을 켰을 때 표시되는 4~5자리 코드를 입력하세요.
+                </p>
+                <input type="hidden" id="hyperate-modal-player-id">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">HypeRate 코드</label>
+                    <input type="text" id="hyperate-modal-input" placeholder="예: a1b2 (비우면 해제)" class="w-full px-3.5 py-2.5 text-sm font-extrabold rounded-xl border border-slate-200">
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeHypeRateEditModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">취소</button>
+                    <button type="button" onclick="confirmHypeRateEditModal()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700">저장</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 토스트 알림 컨테이너 -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -875,8 +927,8 @@
         // 0. 전역 상수 및 상태 변수 초기화
         // =========================================================
         const DEFAULT_FIREBASE_URL = 'https://cooper-119-default-rtdb.firebaseio.com';
-        const STORAGE_KEY = 'cooper_pro_multiteam_v9';
-        const AUTH_STORAGE_KEY = 'cooper_pro_auth_session_v9';
+        const STORAGE_KEY = 'cooper_pro_multiteam_v10';
+        const AUTH_STORAGE_KEY = 'cooper_pro_auth_session_v10';
         const CLOUD_URL_KEY = 'cooper_pro_firebase_url_v2';
         const COOPER_DURATION_SEC = 12 * 60;
 
@@ -896,14 +948,15 @@
         let detailHistoryChart = null;
         let detailSplitsChart = null;
 
-        // 12분 팀 공용 타이머 & 실시간 GPS 거리 · 심박 스트리밍 상태
+        // 12분 팀 공용 타이머 & 실시간 스트리밍 상태
         let teamTimerSec = COOPER_DURATION_SEC;
         let teamTimerRunning = false;
         let teamTimerInterval = null;
         let managerLivePollInterval = null;
         let liveSessionsMap = {};
+        let lastLiveGridSignature = '';
 
-        // 선수 개인 실시간 GPS & BLE 심박 측정 상태
+        // 선수 개인 휴대폰 GPS & BLE 심박 측정 상태
         let playerRunActive = false;
         let playerRemainingSec = COOPER_DURATION_SEC;
         let playerRunInterval = null;
@@ -969,6 +1022,19 @@
             const dLon = toRad(lon2 - lon1);
             const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
             return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        function sanitizeHypeRateId(raw) {
+            return (raw || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
         function showToast(message, type = 'info') {
@@ -1116,6 +1182,7 @@
             if (!team) return;
             const updated = await fetchTeamFromCloud(team.code);
             if (updated) {
+                lastLiveGridSignature = '';
                 renderAll();
                 if (notify) showToast('최신 팀 데이터를 동기화했습니다.', 'success');
             }
@@ -1163,8 +1230,8 @@
                 return;
             }
             container.innerHTML = codes.slice(0, 5).map(code => `
-                <button type="button" onclick="selectQuickTeamCode('${code}')" class="px-2 py-0.5 rounded-md bg-white border border-blue-200 text-[11px] font-bold text-blue-700 hover:bg-blue-100 transition">
-                    ${code} (${teams[code].name || code})
+                <button type="button" onclick="selectQuickTeamCode('${escapeHtml(code)}')" class="px-2 py-0.5 rounded-md bg-white border border-blue-200 text-[11px] font-bold text-blue-700 hover:bg-blue-100 transition">
+                    ${escapeHtml(code)} (${escapeHtml(teams[code].name || code)})
                 </button>
             `).join('');
         }
@@ -1251,8 +1318,8 @@
                 return;
             }
             box.innerHTML = team.players.map(p => `
-                <button type="button" onclick="fillQuickPlayerLogin('${p.name.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 text-xs font-bold transition">
-                    ${p.name}
+                <button type="button" onclick="fillQuickPlayerLogin('${escapeHtml(p.name)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 text-xs font-bold transition">
+                    ${escapeHtml(p.name)}
                 </button>
             `).join('');
         }
@@ -1335,6 +1402,7 @@
             const name = document.getElementById('signup-name').value.trim();
             const position = document.getElementById('signup-position').value;
             const age = parseInt(document.getElementById('signup-age').value, 10) || 22;
+            const hyperateId = sanitizeHypeRateId(document.getElementById('signup-hyperate-id')?.value);
             const pin = document.getElementById('signup-pin').value.trim();
 
             if (!code) {
@@ -1362,6 +1430,7 @@
                 name,
                 position,
                 age,
+                hyperateId,
                 pin,
                 records: []
             };
@@ -1373,7 +1442,7 @@
             currentUser = { role: 'player', teamCode: code, playerId: newPlayer.id };
             saveAuthSession();
             enterAppShell();
-            showToast(`${name} 선수 가입 완료! 바로 GPS 측정을 시작할 수 있습니다.`, 'success');
+            showToast(`${name} 선수 가입 완료! 바로 휴대폰 GPS 측정을 시작할 수 있습니다.`, 'success');
         }
 
         async function handlePlayerLogin(e) {
@@ -1502,6 +1571,7 @@
                 vPlr.classList.add('hidden');
                 if (bMgr) bMgr.className = 'flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-blue-700 shadow-sm';
                 if (bPlr) bPlr.className = 'flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600';
+                lastLiveGridSignature = '';
                 switchManagerTab(activeManagerTab);
             } else {
                 stopManagerLivePolling();
@@ -1525,6 +1595,7 @@
                 tabAnal.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
                 panelLive.classList.remove('hidden');
                 panelAnal.classList.add('hidden');
+                lastLiveGridSignature = '';
                 renderLiveWatchBoard();
                 startManagerLivePolling();
             } else {
@@ -1539,15 +1610,19 @@
 
         function renderAll() {
             if (currentRole === 'manager') {
-                if (activeManagerTab === 'live') renderLiveWatchBoard();
-                else renderManagerAnalytics();
+                if (activeManagerTab === 'live') {
+                    lastLiveGridSignature = '';
+                    renderLiveWatchBoard();
+                } else {
+                    renderManagerAnalytics();
+                }
             } else {
                 renderPlayerView();
             }
         }
 
         // =========================================================
-        // 5. 관리자 실시간 GPS 거리 · 심박 관제판 & 12분 공용 타이머
+        // 5. 관리자 실시간 휴대폰 GPS 거리 · 워치 HypeRate 관제판
         // =========================================================
         function toggleTeamTimer() {
             const btn = document.getElementById('btn-team-timer-start');
@@ -1617,28 +1692,6 @@
             } catch (e) {}
         }
 
-        function buildSparklineSvg(values, strokeColor) {
-            if (!Array.isArray(values) || values.length < 2) {
-                return `<div class="h-8 flex items-center justify-center text-[10px] text-slate-400">심박 추이 데이터 대기</div>`;
-            }
-            const min = Math.min(...values) - 3;
-            const max = Math.max(...values) + 3;
-            const range = Math.max(10, max - min);
-            const width = 160;
-            const height = 32;
-            const pts = values.map((v, idx) => {
-                const x = (idx / (values.length - 1)) * width;
-                const y = height - ((v - min) / range) * height;
-                return `${x.toFixed(1)},${y.toFixed(1)}`;
-            }).join(' ');
-
-            return `
-                <svg viewBox="0 0 ${width} ${height}" class="w-full h-8 overflow-visible">
-                    <polyline fill="none" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
-                </svg>
-            `;
-        }
-
         function renderLiveWatchBoard() {
             const players = getActivePlayers();
             const grid = document.getElementById('live-players-grid');
@@ -1650,6 +1703,7 @@
 
             if (players.length === 0) {
                 grid.innerHTML = '';
+                lastLiveGridSignature = '';
                 emptyState.classList.remove('hidden');
                 if (countPill) countPill.textContent = '0명 주행';
                 summaryBar.innerHTML = `
@@ -1662,8 +1716,8 @@
                         <p class="text-2xl font-black text-sky-600 mt-1">0m</p>
                     </div>
                     <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-                        <p class="text-xs font-semibold text-slate-500">실시간 팀 평균 심박</p>
-                        <p class="text-2xl font-black text-rose-600 mt-1">-- bpm</p>
+                        <p class="text-xs font-semibold text-slate-500">워치 HypeRate 등록</p>
+                        <p class="text-2xl font-black text-rose-600 mt-1">0명</p>
                     </div>
                     <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
                         <p class="text-xs font-semibold text-slate-500">과부하 (90%+ HRmax)</p>
@@ -1688,10 +1742,10 @@
                 const elapsedSec = (isRunning && typeof live.remainingSec === 'number')
                     ? Math.max(1, COOPER_DURATION_SEC - live.remainingSec)
                     : COOPER_DURATION_SEC;
+                const hyperateId = sanitizeHypeRateId(p.hyperateId || (live && live.hyperateId) || '');
 
                 return {
                     player: p,
-                    live,
                     isRunning,
                     isFinished,
                     dist,
@@ -1699,12 +1753,11 @@
                     maxHR,
                     hrPct,
                     elapsedSec,
-                    hrHistory: (isRunning && Array.isArray(live.hrHistory)) ? live.hrHistory : [],
+                    hyperateId,
                     gpsAccuracy: (isRunning && live.gpsAccuracy) ? live.gpsAccuracy : null
                 };
             });
 
-            // 주행 중 > 완료 > 대기 순, 동일 상태 내 거리 높은 순 정렬
             cardsData.sort((a, b) => {
                 const scoreA = a.isRunning ? 2 : (a.isFinished ? 1 : 0);
                 const scoreB = b.isRunning ? 2 : (b.isFinished ? 1 : 0);
@@ -1715,18 +1768,13 @@
             const runningList = cardsData.filter(c => c.isRunning);
             const activeWithDist = cardsData.filter(c => c.dist > 0);
             const activeWithHr = runningList.filter(c => c.hr > 0);
+            const hyperateLinkedCount = cardsData.filter(c => Boolean(c.hyperateId)).length;
             const overloadCount = activeWithHr.filter(c => c.hrPct >= 90).length;
 
             const avgDist = activeWithDist.length > 0
                 ? Math.round(activeWithDist.reduce((s, c) => s + c.dist, 0) / activeWithDist.length)
                 : 0;
             const leaderDist = activeWithDist.length > 0 ? Math.max(...activeWithDist.map(c => c.dist)) : 0;
-            const avgHr = activeWithHr.length > 0
-                ? Math.round(activeWithHr.reduce((s, c) => s + c.hr, 0) / activeWithHr.length)
-                : 0;
-            const avgHrPct = activeWithHr.length > 0
-                ? (activeWithHr.reduce((s, c) => s + c.hrPct, 0) / activeWithHr.length).toFixed(1)
-                : 0;
 
             if (countPill) countPill.textContent = `${runningList.length}명 주행`;
 
@@ -1737,7 +1785,7 @@
                         <span class="text-2xl font-black text-emerald-600">${runningList.length}</span>
                         <span class="text-xs font-bold text-slate-400">/ ${players.length}명</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-1">2초마다 GPS · 심박 자동 수신</p>
+                    <p class="text-[11px] text-slate-400 mt-1">휴대폰 GPS 2초 자동 수신</p>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
                     <p class="text-xs font-semibold text-slate-500">실시간 평균 GPS 거리</p>
@@ -1748,15 +1796,15 @@
                     <p class="text-[11px] text-sky-700 font-semibold mt-1">현재 선두: ${leaderDist.toLocaleString()}m</p>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-                    <p class="text-xs font-semibold text-slate-500">실시간 팀 평균 심박</p>
+                    <p class="text-xs font-semibold text-slate-500">워치 HypeRate 등록</p>
                     <div class="flex items-baseline gap-1.5 mt-1">
-                        <span class="text-2xl font-black text-rose-600">${avgHr > 0 ? avgHr : '--'}</span>
-                        <span class="text-xs font-bold text-slate-500">bpm</span>
+                        <span class="text-2xl font-black text-rose-600">${hyperateLinkedCount}</span>
+                        <span class="text-xs font-bold text-slate-400">/ ${players.length}명</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 mt-1">${avgHr > 0 ? `평균 ${avgHrPct}% HRmax` : '심박 수신 대기 중'}</p>
+                    <p class="text-[11px] text-slate-500 mt-1">카드에서 실시간 심박 위젯 표시</p>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-                    <p class="text-xs font-semibold text-slate-500">고강도 과부하 (90%+)</p>
+                    <p class="text-xs font-semibold text-slate-500">BLE 심박 과부하 (90%+)</p>
                     <div class="flex items-baseline gap-1 mt-1">
                         <span class="text-2xl font-black ${overloadCount > 0 ? 'text-rose-600' : 'text-slate-800'}">${overloadCount}</span>
                         <span class="text-xs font-bold text-slate-500">명</span>
@@ -1765,82 +1813,134 @@
                 </div>
             `;
 
-            grid.innerHTML = cardsData.map(item => {
-                const { player, isRunning, isFinished, dist, hr, maxHR, hrPct, elapsedSec, hrHistory, gpsAccuracy } = item;
-                const isOverload = hrPct >= 90;
-                const zone = getHRZone(hrPct);
-                const paceText = calcPace(dist, elapsedSec);
+            // HypeRate iframe이 2초마다 깜빡이지 않도록 구조 변경 시에만 전체 재렌더링하고, 수치만 부분 갱신
+            const signature = cardsData.map(c => `${c.player.id}:${c.hyperateId}:${c.isRunning ? 1 : 0}:${c.isFinished ? 1 : 0}`).join('|');
 
-                let statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500">대기 중</span>`;
-                if (isRunning) {
-                    statusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>실시간 주행 중</span>`;
-                } else if (isFinished) {
-                    statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">측정 완료</span>`;
-                }
+            if (signature !== lastLiveGridSignature) {
+                lastLiveGridSignature = signature;
+                grid.innerHTML = cardsData.map(item => {
+                    const { player, isRunning, isFinished, dist, hr, maxHR, hrPct, elapsedSec, hyperateId, gpsAccuracy } = item;
+                    const isOverload = hrPct >= 90;
+                    const paceText = calcPace(dist, elapsedSec);
 
-                const cardBorder = isOverload
-                    ? 'border-rose-400 ring-2 ring-rose-500/20'
-                    : isRunning
-                        ? 'border-emerald-300 shadow-md'
-                        : 'border-slate-200/90';
+                    let statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500">대기 중</span>`;
+                    if (isRunning) {
+                        statusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>GPS 주행 중</span>`;
+                    } else if (isFinished) {
+                        statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">측정 완료</span>`;
+                    }
 
-                return `
-                    <div onclick="openDetailModal('${player.id}')" class="bg-white rounded-2xl border ${cardBorder} p-4 shadow-sm hover:shadow-md transition cursor-pointer space-y-3">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-9 h-9 rounded-full ${isRunning ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'} font-extrabold text-xs flex items-center justify-center">
-                                    ${player.name.slice(0, 2)}
+                    const cardBorder = isOverload
+                        ? 'border-rose-400 ring-2 ring-rose-500/20'
+                        : isRunning
+                            ? 'border-emerald-300 shadow-md'
+                            : 'border-slate-200/90';
+
+                    const hyperateBlock = hyperateId
+                        ? `
+                            <div class="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
+                                <div class="px-2.5 py-1 bg-slate-900 flex items-center justify-between text-[10px]">
+                                    <span class="font-bold text-rose-300">⌚ HypeRate (${escapeHtml(hyperateId)})</span>
+                                    <button type="button" onclick="event.stopPropagation(); openHypeRateEditModal('${player.id}')" class="text-slate-400 hover:text-white font-semibold">수정</button>
                                 </div>
-                                <div>
-                                    <div class="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
-                                        ${player.name}
-                                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${player.position}</span>
+                                <iframe src="https://app.hyperate.io/${encodeURIComponent(hyperateId)}" class="w-full h-24 border-0 pointer-events-none" loading="lazy" title="${escapeHtml(player.name)} HypeRate"></iframe>
+                            </div>
+                        `
+                        : `
+                            <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300 flex flex-col items-center justify-center text-center gap-1.5">
+                                <span class="text-[11px] font-semibold text-slate-500">워치 HypeRate 코드 미등록</span>
+                                <button type="button" onclick="event.stopPropagation(); openHypeRateEditModal('${player.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold hover:bg-rose-700 transition">
+                                    + HypeRate 코드 입력
+                                </button>
+                            </div>
+                        `;
+
+                    return `
+                        <div onclick="openDetailModal('${player.id}')" class="bg-white rounded-2xl border ${cardBorder} p-4 shadow-sm hover:shadow-md transition cursor-pointer space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-full ${isRunning ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'} font-extrabold text-xs flex items-center justify-center">
+                                        ${escapeHtml(player.name.slice(0, 2))}
                                     </div>
-                                    <p class="text-[11px] text-slate-400">만 ${player.age}세 · 최대심박 ${maxHR}bpm</p>
+                                    <div>
+                                        <div class="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
+                                            ${escapeHtml(player.name)}
+                                            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${escapeHtml(player.position)}</span>
+                                        </div>
+                                        <p class="text-[11px] text-slate-400">만 ${player.age}세 · 최대심박 ${maxHR}bpm</p>
+                                    </div>
                                 </div>
-                            </div>
-                            ${statusBadge}
-                        </div>
-
-                        <!-- 실시간 GPS 거리 & 실시간 심박 2단 핵심 박스 -->
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200/70">
-                                <div class="flex items-center justify-between text-[10px] font-bold text-sky-700">
-                                    <span>🛰️ GPS 거리</span>
-                                    <span>${gpsAccuracy ? `±${gpsAccuracy}m` : ''}</span>
-                                </div>
-                                <div class="flex items-baseline gap-1 mt-1">
-                                    <span class="text-2xl font-black text-slate-900 tabular-nums">${dist.toLocaleString()}</span>
-                                    <span class="text-xs font-bold text-slate-500">m</span>
-                                </div>
-                                <p class="text-[11px] font-semibold text-sky-700 mt-0.5">페이스 ${paceText}/km</p>
+                                ${statusBadge}
                             </div>
 
-                            <div class="p-3 rounded-xl ${isOverload ? 'bg-rose-50 border-rose-300' : 'bg-rose-50/60 border-rose-200/70'} border">
-                                <div class="flex items-center justify-between text-[10px] font-bold text-rose-700">
-                                    <span>❤️ 실시간 심박</span>
-                                    <span>${hr > 0 ? `${hrPct}%` : ''}</span>
+                            <!-- 휴대폰 실시간 GPS 거리 박스 -->
+                            <div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 flex items-center justify-between">
+                                <div>
+                                    <div class="text-[10px] font-bold text-sky-800">📱 휴대폰 실시간 GPS 거리</div>
+                                    <div class="flex items-baseline gap-1 mt-0.5">
+                                        <span id="live-card-dist-${player.id}" class="text-2xl font-black text-slate-900 tabular-nums">${dist.toLocaleString()}</span>
+                                        <span class="text-xs font-bold text-slate-500">m</span>
+                                    </div>
                                 </div>
-                                <div class="flex items-baseline gap-1 mt-1">
-                                    <span class="text-2xl font-black ${isOverload ? 'text-rose-600' : 'text-slate-900'} tabular-nums">${hr > 0 ? hr : '--'}</span>
-                                    <span class="text-xs font-bold text-slate-500">bpm</span>
+                                <div class="text-right">
+                                    <div id="live-card-pace-${player.id}" class="text-xs font-extrabold text-sky-700">페이스 ${paceText}/km</div>
+                                    <div id="live-card-acc-${player.id}" class="text-[10px] text-slate-500 mt-0.5">${gpsAccuracy ? `GPS 오차 ±${gpsAccuracy}m` : (hr > 0 ? `BLE 심박 ${hr}bpm (${hrPct}%)` : '실외 GPS 수신')}</div>
                                 </div>
-                                <p class="text-[11px] font-semibold text-rose-700 mt-0.5">${hr > 0 ? zone.short : '심박 대기'}</p>
                             </div>
-                        </div>
 
-                        <!-- %HRmax 진행 바 + 실시간 심박 스파크라인 -->
-                        <div class="space-y-1.5 pt-0.5">
-                            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                                <div class="h-full rounded-full ${zone.barColor} transition-all duration-300" style="width: ${Math.min(100, hrPct)}%"></div>
-                            </div>
-                            <div class="bg-slate-50 rounded-xl px-2.5 py-1 border border-slate-100">
-                                ${buildSparklineSvg(hrHistory, '#e11d48')}
-                            </div>
+                            <!-- 워치 HypeRate 실시간 심박 위젯 -->
+                            ${hyperateBlock}
                         </div>
-                    </div>
-                `;
-            }).join('');
+                    `;
+                }).join('');
+            } else {
+                // 구조가 같을 때는 iframe 깜빡임 없이 GPS 거리·페이스 텍스트만 부드럽게 갱신
+                cardsData.forEach(item => {
+                    const { player, dist, hr, hrPct, elapsedSec, gpsAccuracy } = item;
+                    const distEl = document.getElementById(`live-card-dist-${player.id}`);
+                    const paceEl = document.getElementById(`live-card-pace-${player.id}`);
+                    const accEl = document.getElementById(`live-card-acc-${player.id}`);
+                    if (distEl) distEl.textContent = dist.toLocaleString();
+                    if (paceEl) paceEl.textContent = `페이스 ${calcPace(dist, elapsedSec)}/km`;
+                    if (accEl) {
+                        accEl.textContent = gpsAccuracy
+                            ? `GPS 오차 ±${gpsAccuracy}m`
+                            : (hr > 0 ? `BLE 심박 ${hr}bpm (${hrPct}%)` : '실외 GPS 수신');
+                    }
+                });
+            }
+        }
+
+        function openHypeRateEditModal(playerId) {
+            const p = getActivePlayers().find(x => x.id === playerId);
+            if (!p) return;
+            document.getElementById('hyperate-modal-title').textContent = `⌚ ${p.name} 워치 HypeRate 코드`;
+            document.getElementById('hyperate-modal-player-id').value = p.id;
+            document.getElementById('hyperate-modal-input').value = p.hyperateId || '';
+            const m = document.getElementById('hyperate-edit-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeHypeRateEditModal() {
+            const m = document.getElementById('hyperate-edit-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
+        async function confirmHypeRateEditModal() {
+            const team = getActiveTeam();
+            const pid = document.getElementById('hyperate-modal-player-id').value;
+            const code = sanitizeHypeRateId(document.getElementById('hyperate-modal-input').value);
+            const p = getActivePlayers().find(x => x.id === pid);
+            if (!team || !p) return;
+
+            p.hyperateId = code;
+            saveData();
+            await pushTeamToCloud(team);
+            closeHypeRateEditModal();
+            lastLiveGridSignature = '';
+            renderLiveWatchBoard();
+            showToast(code ? `${p.name} 선수의 HypeRate 코드(${code})가 저장되었습니다.` : 'HypeRate 코드가 해제되었습니다.', 'success');
         }
 
         // =========================================================
@@ -1980,7 +2080,6 @@
                 `;
             }
 
-            // 성장/퇴화 요약 및 심박 존 분포
             const trendBox = document.getElementById('team-trend-summary');
             const zoneBox = document.getElementById('hr-zone-distribution');
             if (trendBox && zoneBox) {
@@ -2024,7 +2123,6 @@
                 }).join('');
             }
 
-            // 차트 렌더링
             const chartCanvas = document.getElementById('teamOverviewChart');
             if (chartCanvas && window.Chart) {
                 const ctx = chartCanvas.getContext('2d');
@@ -2077,7 +2175,6 @@
                 });
             }
 
-            // 필터링 및 테이블 렌더링
             const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
             const posF = document.getElementById('position-filter')?.value || 'ALL';
             const trdF = document.getElementById('trend-filter')?.value || 'ALL';
@@ -2124,8 +2221,8 @@
                     <tr onclick="openDetailModal('${p.id}')" class="hover:bg-blue-50/40 transition-colors cursor-pointer">
                         <td class="py-3.5 px-4 text-center font-extrabold text-slate-700">${p.rank}</td>
                         <td class="py-3.5 px-4">
-                            <div class="font-bold text-slate-900">${p.name} <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${p.count}회</span></div>
-                            <div class="text-xs text-slate-500">${p.position} · 만 ${p.age}세</div>
+                            <div class="font-bold text-slate-900">${escapeHtml(p.name)} <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${p.count}회</span></div>
+                            <div class="text-xs text-slate-500">${escapeHtml(p.position)} · 만 ${p.age}세</div>
                         </td>
                         <td class="py-3.5 px-4 text-right font-extrabold text-blue-700">${hasRec ? p.latest.distance.toLocaleString() + 'm' : '-'}</td>
                         <td class="py-3.5 px-4 text-right font-bold text-slate-700">${hasRec ? p.avgDistAll.toLocaleString() + 'm' : '-'}</td>
@@ -2152,7 +2249,7 @@
         }
 
         // =========================================================
-        // 7. 선수 개인 화면 & 실시간 GPS 거리 · BLE 심박 측정기
+        // 7. 선수 개인 화면 & 휴대폰 GPS 거리 · 워치 HypeRate 관리
         // =========================================================
         function renderPlayerView() {
             const list = getEnrichedPlayers();
@@ -2162,7 +2259,7 @@
             if (currentUser && currentUser.role === 'manager') {
                 if (selector) {
                     selector.classList.remove('hidden');
-                    selector.innerHTML = list.map(p => `<option value="${p.id}" ${p.id === selectedPlayerId ? 'selected' : ''}>${p.name} (${p.position} · 만 ${p.age}세)</option>`).join('');
+                    selector.innerHTML = list.map(p => `<option value="${p.id}" ${p.id === selectedPlayerId ? 'selected' : ''}>${escapeHtml(p.name)} (${escapeHtml(p.position)} · 만 ${p.age}세)</option>`).join('');
                     if (!selectedPlayerId && list.length > 0) selectedPlayerId = list[0].id;
                     if (selector.value) selectedPlayerId = selector.value;
                 }
@@ -2182,6 +2279,11 @@
             document.getElementById('player-test-date').textContent = me.latest ? me.latest.date : '미측정';
             document.getElementById('player-max-hr').textContent = me.maxHR;
 
+            const hrInp = document.getElementById('player-hyperate-input');
+            if (hrInp && document.activeElement !== hrInp) {
+                hrInp.value = me.hyperateId || '';
+            }
+
             if (me.latest) {
                 document.getElementById('player-grade-badge').textContent = me.latest.grade.label;
                 document.getElementById('player-distance').textContent = me.latest.distance.toLocaleString();
@@ -2196,7 +2298,7 @@
                 document.getElementById('player-avg-hr').textContent = me.latest.avgHR > 0 ? me.latest.avgHR : '-';
                 document.getElementById('player-peak-hr').textContent = me.latest.peakHR > 0 ? me.latest.peakHR : '-';
                 document.getElementById('player-pace').textContent = calcPace(me.latest.distance);
-                document.getElementById('player-last-device').textContent = me.latest.device || 'GPS 기록';
+                document.getElementById('player-last-device').textContent = me.latest.device || '휴대폰 GPS 기록';
 
                 const trBadge = document.getElementById('player-trend-hero-badge');
                 if (me.count < 2) {
@@ -2234,13 +2336,27 @@
                         <div class="flex items-center justify-between p-3 rounded-xl border ${isMe ? 'bg-blue-50 border-blue-300' : 'bg-white border-slate-100'}">
                             <div class="flex items-center gap-3">
                                 <span class="w-6 text-center text-sm font-extrabold text-slate-500">${p.rank}</span>
-                                <span class="text-sm font-bold text-slate-900">${p.name} ${isMe ? '<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-blue-600 text-white">나</span>' : ''}</span>
+                                <span class="text-sm font-bold text-slate-900">${escapeHtml(p.name)} ${isMe ? '<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-blue-600 text-white">나</span>' : ''}</span>
                             </div>
                             <span class="text-sm font-extrabold text-slate-800">${p.latest ? p.latest.distance.toLocaleString() + 'm' : '대기'}</span>
                         </div>
                     `;
                 }).join('');
             }
+        }
+
+        async function savePlayerHypeRateId() {
+            const team = getActiveTeam();
+            const me = getActivePlayers().find(x => x.id === selectedPlayerId);
+            const inp = document.getElementById('player-hyperate-input');
+            if (!team || !me || !inp) return;
+
+            const code = sanitizeHypeRateId(inp.value);
+            me.hyperateId = code;
+            saveData();
+            await pushTeamToCloud(team);
+            updatePlayerLiveRunnerUI();
+            showToast(code ? `워치 HypeRate 코드(${code})가 저장되었습니다!` : 'HypeRate 코드가 초기화되었습니다.', 'success');
         }
 
         function renderPlayerCharts(me) {
@@ -2289,10 +2405,10 @@
             }
         }
 
-        /** Web Bluetooth 심박수 연결 (Bluefy / Chrome 호환) */
+        /** Web Bluetooth 심박수 연결 (보조 센서용) */
         async function connectPlayerBleHR() {
             if (!navigator.bluetooth) {
-                showToast('이 브라우저에서는 Web Bluetooth가 차단되어 있습니다. 아이폰은 Bluefy, 안드로이드/PC는 Chrome을 사용해 주세요.', 'error');
+                showToast('기본 Safari/Chrome에서는 BLE가 차단되어 있습니다. 워치의 HypeRate 코드를 입력하시면 별도 브라우저 없이 심박이 연동됩니다!', 'info');
                 return;
             }
             try {
@@ -2301,7 +2417,6 @@
                         filters: [{ services: ['heart_rate'] }]
                     });
                 } catch (filterErr) {
-                    // Bluefy 등에서 광고 패킷에 UUID가 숨겨진 경우 전체 기기 검색 폴백
                     bleDevice = await navigator.bluetooth.requestDevice({
                         acceptAllDevices: true,
                         optionalServices: ['heart_rate']
@@ -2325,7 +2440,7 @@
 
                 const btn = document.getElementById('btn-player-ble');
                 if (btn) {
-                    btn.textContent = `✅ ${bleDevice.name || '심박 센서'} 연결됨`;
+                    btn.textContent = `✅ ${bleDevice.name || 'BLE 센서'} 연결됨`;
                     btn.className = 'px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold transition';
                 }
                 showToast(`${bleDevice.name || 'BLE 심박 기기'}가 연결되었습니다!`, 'success');
@@ -2360,7 +2475,7 @@
             if (playerRunActive) return;
 
             if (!('geolocation' in navigator)) {
-                showToast('이 기기에서는 GPS 위치 측정이 지원되지 않습니다.', 'error');
+                showToast('이 스마트폰에서는 GPS 위치 측정이 지원되지 않습니다.', 'error');
                 return;
             }
 
@@ -2401,7 +2516,7 @@
                     updatePlayerLiveRunnerUI();
                 },
                 () => {
-                    showToast('GPS 신호를 수신할 수 없습니다. 브라우저 위치 권한을 허용해 주세요.', 'error');
+                    showToast('휴대폰 GPS 신호를 수신할 수 없습니다. 브라우저 위치 권한을 허용해 주세요.', 'error');
                 },
                 { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 }
             );
@@ -2429,7 +2544,7 @@
                 }
             }, 1000);
 
-            showToast('🛰️ 실시간 GPS 거리 측정을 시작했습니다!', 'success');
+            showToast('📱 휴대폰 GPS 실시간 거리 측정을 시작했습니다!', 'success');
         }
 
         function checkAndRecordGpsSplit() {
@@ -2445,11 +2560,13 @@
         function updatePlayerLiveRunnerUI() {
             const me = getActivePlayers().find(x => x.id === selectedPlayerId);
             const maxHR = me ? calcMaxHR(me.age) : 197;
+            const hrCode = me ? sanitizeHypeRateId(me.hyperateId) : '';
 
             const timerEl = document.getElementById('player-live-timer');
             const paceEl = document.getElementById('player-live-pace');
             const distEl = document.getElementById('player-live-distance');
             const hrEl = document.getElementById('player-live-hr');
+            const hrUnitEl = document.getElementById('player-live-hr-unit');
             const hrPctEl = document.getElementById('player-live-hrpct');
             const accEl = document.getElementById('player-gps-accuracy-badge');
 
@@ -2457,13 +2574,25 @@
             if (timerEl) timerEl.textContent = formatSecToMMSS(playerRemainingSec);
             if (paceEl) paceEl.textContent = `페이스 ${calcPace(playerLiveDist, elapsed)} /km`;
             if (distEl) distEl.textContent = Math.round(playerLiveDist).toLocaleString();
-            if (hrEl) hrEl.textContent = playerLiveHr > 0 ? playerLiveHr : '--';
-            if (hrPctEl) {
-                const pct = playerLiveHr > 0 ? ((playerLiveHr / maxHR) * 100).toFixed(1) : '--';
-                hrPctEl.textContent = `${pct}% HRmax`;
+
+            if (hrEl && hrUnitEl && hrPctEl) {
+                if (playerLiveHr > 0) {
+                    hrEl.textContent = playerLiveHr;
+                    hrUnitEl.textContent = 'bpm';
+                    hrPctEl.textContent = `${((playerLiveHr / maxHR) * 100).toFixed(1)}% HRmax`;
+                } else if (hrCode) {
+                    hrEl.textContent = hrCode;
+                    hrUnitEl.textContent = 'ID';
+                    hrPctEl.textContent = '워치 HypeRate 연동됨';
+                } else {
+                    hrEl.textContent = '--';
+                    hrUnitEl.textContent = 'bpm';
+                    hrPctEl.textContent = '위에서 HypeRate 코드 입력';
+                }
             }
+
             if (accEl) {
-                accEl.textContent = playerGpsAccuracy ? `🛰️ GPS 오차 ±${playerGpsAccuracy}m` : (playerRunActive ? '🛰️ 위성 수신 중' : '🛰️ GPS 대기');
+                accEl.textContent = playerGpsAccuracy ? `📱 GPS 오차 ±${playerGpsAccuracy}m` : (playerRunActive ? '📱 휴대폰 GPS 수신 중' : '📱 휴대폰 GPS 대기');
             }
 
             const pill = document.getElementById('player-live-status-pill');
@@ -2476,13 +2605,13 @@
                 if (playerRunActive) {
                     pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold';
                     dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
-                    txt.textContent = '실시간 GPS 거리 · 심박 송출 중';
+                    txt.textContent = '휴대폰 GPS 실시간 거리 송출 중';
                     idleBox.classList.add('hidden');
                     runBox.classList.remove('hidden');
                 } else {
                     pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-slate-200 text-[11px] font-bold';
                     dot.className = 'w-2 h-2 rounded-full bg-slate-400';
-                    txt.textContent = 'GPS 측정 대기 중';
+                    txt.textContent = '휴대폰 GPS 측정 대기 중';
                     idleBox.classList.remove('hidden');
                     runBox.classList.add('hidden');
                 }
@@ -2507,6 +2636,7 @@
                         name: me.name,
                         position: me.position,
                         age: me.age,
+                        hyperateId: sanitizeHypeRateId(me.hyperateId),
                         distance: Math.round(playerLiveDist),
                         gpsAccuracy: playerGpsAccuracy || null,
                         hr: safeHr,
@@ -2555,14 +2685,14 @@
                 id: 'r_' + Date.now(),
                 date: new Date().toISOString().split('T')[0],
                 distance: finalDist,
-                device: '실시간 GPS + 심박',
+                device: '휴대폰 GPS + 워치 심박',
                 splits
             });
 
             saveData();
             await pushTeamToCloud(team);
             renderPlayerView();
-            showToast(`🎉 ${finalDist.toLocaleString()}m GPS 측정 기록이 저장되었습니다!`, 'success');
+            showToast(`🎉 ${finalDist.toLocaleString()}m 휴대폰 GPS 측정 기록이 저장되었습니다!`, 'success');
         }
 
         function exportMyRecordToPhoneFile() {
@@ -2659,8 +2789,8 @@
 
             document.getElementById('modal-history-body').innerHTML = [...p.records].reverse().map(r => `
                 <tr>
-                    <td class="py-2 px-3 font-semibold text-slate-800">${r.date}</td>
-                    <td class="py-2 px-3 text-slate-500">${r.device || 'GPS'}</td>
+                    <td class="py-2 px-3 font-semibold text-slate-800">${escapeHtml(r.date)}</td>
+                    <td class="py-2 px-3 text-slate-500">${escapeHtml(r.device || 'GPS')}</td>
                     <td class="py-2 px-3 text-right font-extrabold text-slate-900">${r.distance.toLocaleString()}m</td>
                     <td class="py-2 px-3 text-center text-slate-500">-</td>
                     <td class="py-2 px-3 text-right font-bold text-rose-600">${r.avgHR > 0 ? `${r.avgHR} bpm (${r.avgHRPercent}%)` : '-'}</td>
@@ -2792,7 +2922,7 @@
             document.getElementById('input-date').value = new Date().toISOString().split('T')[0];
             const players = getActivePlayers();
             const sel = document.getElementById('input-existing-player');
-            sel.innerHTML = players.map(p => `<option value="${p.id}">${p.name} (${p.position} · 만 ${p.age}세)</option>`).join('');
+            sel.innerHTML = players.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${escapeHtml(p.position)} · 만 ${p.age}세)</option>`).join('');
 
             if (forceMode) {
                 setRecordTargetMode(forceMode);
@@ -2982,6 +3112,7 @@
                 const name = document.getElementById('input-name').value.trim();
                 const position = document.getElementById('input-position').value;
                 const age = parseInt(document.getElementById('input-age').value, 10) || 23;
+                const hyperateId = sanitizeHypeRateId(document.getElementById('input-hyperate-id')?.value);
                 const pin = document.getElementById('input-pin').value.trim() || '1234';
                 if (!name) {
                     showToast('선수 이름을 입력해 주세요.', 'error');
@@ -2993,6 +3124,7 @@
                     name,
                     position,
                     age,
+                    hyperateId,
                     pin,
                     records: newRec ? [newRec] : []
                 });
@@ -3007,9 +3139,9 @@
 
         function exportCSV() {
             const list = getEnrichedPlayers();
-            const headers = ['순위', '이름', '포지션', '나이', '측정횟수', '최근거리(m)', '누적평균거리(m)', '최대심박', '평균%HRmax'];
+            const headers = ['순위', '이름', '포지션', '나이', 'HypeRate코드', '측정횟수', '최근거리(m)', '누적평균거리(m)', '최대심박', '평균%HRmax'];
             const rows = list.map(p => [
-                p.rank, p.name, p.position, p.age, p.count,
+                p.rank, p.name, p.position, p.age, p.hyperateId || '-', p.count,
                 p.latest ? p.latest.distance : 0,
                 p.avgDistAll,
                 p.maxHR,
@@ -3067,9 +3199,9 @@
             if (e.target.id === 'record-modal') closeRecordModal();
             if (e.target.id === 'watch-setup-modal') closeWatchSetupModal();
             if (e.target.id === 'cloud-config-modal') closeCloudConfigModal();
+            if (e.target.id === 'hyperate-edit-modal') closeHypeRateEditModal();
         });
 
-        // DOM 파싱 완료 즉시 실행 + DOMContentLoaded 보조 보장
         initApp();
     </script>
 </body>
